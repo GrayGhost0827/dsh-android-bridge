@@ -1,0 +1,18 @@
+# 设备凭据（绝不要提交）
+password
+user
+*.password
+.key
+*.key
+
+# 从本机 Shizuku APK 提取的二进制
+.shizuku/
+
+# 依赖
+node_modules/
+package-lock.json.bak
+
+# 本地临时
+*.log
+tmp/
+.DS_Store
