@@ -3,7 +3,7 @@
 // 用法: termux-ssh '<shell 命令>'
 //
 // 配置目录: $TERMUX_SSH_CONFIG，默认 ~/tools/termux-ssh
-//   user      Termux 用户名（如 u0_a249，每台设备不同，由 setup.sh 生成）
+//   user      Termux 用户名（如 u0_a249，每台设备不同，由 install.sh 探测生成）
 //   password  Termux 的 SSH 密码
 // 环境变量优先: TERMUX_HOST / TERMUX_PORT / TERMUX_USER / TERMUX_SSH_PASSWORD / TERMUX_SSH_KEY
 import { readFileSync, existsSync } from 'node:fs';
