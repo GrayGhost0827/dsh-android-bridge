@@ -185,8 +185,11 @@ SSH 管道改密、同步 password 文件，并用 `AUTH-OK` 验证。该脚本�
 - `bash`：DSH 沙箱可写，能跑 node/npm。
 - `rish -c 'id -u'`：Shizuku 连接正常时返回 2000；`rish` 超时现象与 troubleshooting 第 1 节一致。
 - `termux-ssh 'id -u'`：返回 Termux 的 uid；`echo` 探针正常；认证失败/拒绝连接/超时三类错误能被 `doctor.sh` 区分。
-- `install.sh` 重复运行幂等；在临时 `BRIDGE_HOME` 下试装通过（除当时 `rish` 超时导致 uid 探测警告）。
-- `scripts/set-termux-password.sh` 通过 SSH 管道改密成功；`passwd` 读取 stdin 的行为在设备上确认。
+- `install.sh` 在真实设备安装成功；在临时 `BRIDGE_HOME` / 临时 `PREFIX` 下试装通过（提取、包装器、`npm install` 正常；
+  当时 `rish` 连接超时，第 5 步 uid 探测只给出警告）。幂等性由代码保证（已有 password 不覆盖、已有 rish 不重装），
+  尚未单独做重复安装的端到端记录。
+- “通过 SSH 管道改密”在设备上确认可用（`passwd` 读 stdin）；`scripts/set-termux-password.sh` 封装了该流程，
+  尚未单独做端到端执行记录。
 - `sshd` 由 termux-services / runsv 托管（`sv status sshd` 为 run）；手动 daemon 与服务版的 8022 端口冲突及处理方式已确认。
 - `doctor.sh` 在设备 A、B 上运行，给出分层诊断；运行时 rish 一项因超时未通过，其余项通过。
 - 仓库发布：GitHub（`GrayGhost0827/dsh-android-bridge`）与 AtomGit（`GrayGhost/dsh-android-bridge`），使用用户提供的访问令牌。

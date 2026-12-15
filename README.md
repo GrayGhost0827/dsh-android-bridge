@@ -141,7 +141,7 @@ docs/troubleshooting.md        真实踩过的坑与定位方法
 | Shizuku | 13.5（无线调试启动），已授权 DSH |
 | DSH | 0.2.2-rc.3（Android 打包版，包名 `com.dsharnessmobile.shell`） |
 | Node | v24.18.0（DSH 自带） |
-| 已验证 | 三条通道调用；`install.sh` 重复运行（幂等）；通过 SSH 管道改密；`scripts/set-termux-password.sh`；termux-services 托管 sshd；`doctor.sh` 分层诊断 |
+| 已验证 | 三条通道调用；`install.sh` 在真实设备与临时 `BRIDGE_HOME` 下的安装；通过 SSH 管道改密；termux-services 托管 sshd；`doctor.sh` 分层诊断 |
 | 未验证 | 其它 Android 版本、其它厂商 ROM、root 方式启动的 Shizuku、非小米设备 |
 
 ## 已知局限 / TODO
